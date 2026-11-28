@@ -451,7 +451,7 @@ function render(){
  $("coin").classList.toggle("on",S.mining);
  $("ctrl").style.display=S.ok?"block":"none";$("gate").style.display=S.ok?"none":"block";
  if(!S.ok){$("g1").style.borderColor=(window.DARIK_TG&&window.DARIK_TG.user)?"var(--tq)":"var(--gold)";$("tgstatus").textContent=(window.DARIK_TG&&window.DARIK_TG.user)?"حساب تلگرام شناسایی شد":"پیش‌نمایش مرورگر؛ برای ثبت‌نام واقعی از داخل ربات باز کنید";$("capq").textContent=fp(CAP.a)+" + "+fp(CAP.b)+" = ؟"}
- if(S.wallet){$("wbtn").textContent="◈ "+S.wallet.slice(0,6)+"…"+S.wallet.slice(-4)}else{$("wbtn").textContent="◈ اتصال تون‌کیپر"}
+ if(S.wallet){$("wbtn").textContent="◈ "+S.wallet.slice(0,6)+"…"+S.wallet.slice(-4)}else{$("wbtn").textContent="◈ تون‌کیپر (اختیاری)"}
  $("p_as").textContent=nf.format(assets());$("p_pool").textContent=nf.format(S.bal)+" DRK";
 }
 function start(){
