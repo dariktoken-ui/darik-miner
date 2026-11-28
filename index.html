@@ -310,6 +310,48 @@ button:active{filter:brightness(1.12)}
 @media(max-width:370px){main{padding-inline:12px}.stage{gap:12px}.rb{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
+
+/* DARIK V3 — redesigned main Telegram dashboard */
+.darik-head{padding:8px 4px 13px;border-bottom:1px solid #d6ad6140}
+.brand-lockup{display:flex;align-items:center;justify-content:center;gap:10px;min-height:100px}
+.achaemenid-mark{width:128px;height:78px;flex:none;filter:drop-shadow(0 0 12px #d9ad5b35)}
+.brand-kicker{font:700 9px Cinzel,serif;letter-spacing:3px;color:#6bdccc;text-align:center}
+.brand-name{font:800 29px Cinzel,serif;letter-spacing:3px;color:#f4d58f;text-shadow:0 3px 18px #d4a74c40;line-height:1.25}
+.brand-name span{font:800 17px Vazirmatn,sans-serif;letter-spacing:0;color:#fff0c5;margin-inline-start:5px}
+.brand-sub{font-size:10px;color:#9eb3b8;text-align:center;margin-top:4px}
+.head-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.head-actions .btn{font-size:12px;padding:9px 12px;min-height:38px}
+.head-status{display:flex;align-items:center;gap:5px}
+.head-status .lvb{font-size:11px;padding:6px 9px;margin:0}
+.head-status .st{padding:6px 9px}
+.network-strip{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:12px 0;padding:9px 11px;border:1px solid #2d6666;border-radius:13px;background:linear-gradient(100deg,#0c292f,#101e29);font-size:10px;color:#b6d0ce}
+.network-strip>b{font:700 9px Cinzel,serif;letter-spacing:1px;color:#e8bd67}
+.net-pulse,.console-dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:#55e2d0;box-shadow:0 0 10px #55e2d0}
+.net-divider{height:16px;width:1px;background:#557276;margin:0 2px}
+.network-strip .pill{margin:0;padding:3px 8px;font-size:10px}
+.balance-panel{padding:13px;border:1px solid #997943;border-radius:21px;background:radial-gradient(ellipse at 50% 0,#c99b5020,transparent 65%),linear-gradient(145deg,#172d38,#09151f);box-shadow:0 14px 30px #0007,inset 0 1px #fff2c51c}
+.balance-label{display:flex;justify-content:space-between;align-items:center;color:#f4dfad;font-weight:800;font-size:13px}
+.balance-label small{font:700 9px Cinzel,serif;letter-spacing:1.5px;color:#88b8b4}
+.balance-panel .plate{width:100%;margin:8px 0 0;padding:8px 10px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.balance-panel .plate:before{display:none}
+.balance-panel .amt{font-size:clamp(35px,10vw,48px)}
+.pending-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e8bd672e;margin-top:7px;padding-top:10px;font-size:11px;color:#a9c0c0}
+.pending-row strong{font-size:19px;color:#7df0dc}
+.pending-row small{font-size:10px;color:#55e2d0}
+.miner-console{margin:13px 0;padding:12px 10px 8px;border:1px solid #34747a;border-radius:22px;background:radial-gradient(ellipse at 50% 48%,#247f7928,transparent 58%),linear-gradient(145deg,#142c38,#07131d);box-shadow:0 14px 28px #0008,inset 0 1px #ffffff12}
+.console-heading{display:flex;justify-content:space-between;align-items:center;color:#f2d99f;font-weight:800;font-size:13px}
+.console-heading small{font:700 9px Cinzel,serif;letter-spacing:1px;color:#6bdccc}
+.miner-console .stage{margin:6px 0 3px}
+.miner-console .coin{width:clamp(154px,45vw,180px);height:clamp(154px,45vw,180px)}
+.console-caption{display:flex;justify-content:center;align-items:center;gap:7px;font-size:10px;color:#a9c0c0}
+.console-caption b{font:700 8px Cinzel,serif;letter-spacing:1px;color:#e8bd67}
+.mining-controls{padding:3px 1px 10px}
+.mining-controls .claim{display:flex;align-items:center;justify-content:center;gap:10px;font-family:Vazirmatn,sans-serif}
+.mining-controls .claim span{font:700 9px Cinzel,serif;letter-spacing:1px;opacity:.65}
+#gate{display:block;flex-direction:column;align-items:stretch;border-color:#a8864b}
+#gate>.card{width:100%}
+@media(max-width:370px){.achaemenid-mark{width:105px}.brand-name{font-size:25px}.head-actions .btn{font-size:10px;padding-inline:8px}.head-status .lvb,.head-status .st{font-size:9px;padding:5px 7px}}
+
 </style>
 </head>
 <body>
@@ -318,18 +360,40 @@ button:active{filter:brightness(1.12)}
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="miner" viewBox="0 0 160 120"><defs><linearGradient id="caseGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".35" stop-color="#b88636"/><stop offset=".7" stop-color="#3c6470"/><stop offset="1" stop-color="#0a1b29"/></linearGradient><radialGradient id="coreGlow"><stop stop-color="#fff8cf"/><stop offset=".18" stop-color="#a5fff2"/><stop offset=".48" stop-color="#1bb9b1"/><stop offset="1" stop-color="#09212d"/></radialGradient><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#286b73"/><stop offset="1" stop-color="#081725"/></linearGradient></defs><ellipse cx="81" cy="107" rx="57" ry="8" fill="#02080e" opacity=".8"/><path d="M27 27 43 13h83l12 13v67l-14 12H31L18 94V39Z" fill="#06121e" stroke="#e9bd61" stroke-width="3"/><path d="m27 27 16-14h83l12 13-14 12H39Z" fill="url(#caseGold)" stroke="#fff0bd" stroke-width="1.5"/><path d="M27 27h97v67H27Z" fill="url(#glass)" stroke="#39d7ce" stroke-width="2"/><path d="M18 39 27 27v67l-9-8Z" fill="#102d3b" stroke="#b88636" stroke-width="2"/><path d="M124 27 138 26v68l-14 0Z" fill="#132b3a" stroke="#e9bd61" stroke-width="2"/><rect x="35" y="36" width="81" height="50" rx="8" fill="#071521" stroke="#6ecfc5" stroke-width="1.5"/><circle cx="75" cy="61" r="23" fill="#09212d" stroke="#e9bd61" stroke-width="2.5"/><circle cx="75" cy="61" r="17" fill="url(#coreGlow)" stroke="#a5fff2" stroke-width="1.5"/><circle cx="75" cy="61" r="7" fill="#fff4c8"/><path d="M75 39v9m0 26v9M53 61h9m26 0h9M59 45l7 7m18 18 7 7m0-32-7 7m-18 18-7 7" stroke="#d9fdf3" stroke-width="2" stroke-linecap="round"/><path d="M43 43h8m-8 6h5m46-6h13m-13 6h13M43 77h9m-9 5h16m39-5h12" stroke="#39d7ce" stroke-width="2" stroke-linecap="round"/><circle cx="34" cy="31" r="2" fill="#fff0bd"/><circle cx="118" cy="31" r="2" fill="#fff0bd"/><path d="M51 98h48" stroke="#e9bd61" stroke-width="3" stroke-linecap="round"/><path d="M59 103v4m32-4v4" stroke="#39d7ce" stroke-width="3" stroke-linecap="round"/></symbol></defs></svg>
 <main>
 <section class="tab on" id="t-mine">
- <div class="top">
-  <button class="btn tq" id="wbtn" onclick="connect()">◈ تون‌کیپر (اختیاری)</button>
-  <div><span class="lvb">♛ سطح <b id="lv">۱</b></span><span class="st" id="st">آفلاین</span></div>
+ <div class="darik-head">
+  <div class="brand-lockup">
+   <svg class="achaemenid-mark" viewBox="0 0 220 116" role="img" aria-label="نشان خورشید بالدار داریک">
+    <defs><linearGradient id="wingGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".48" stop-color="#e8bd67"/><stop offset="1" stop-color="#9b6e2b"/></linearGradient></defs>
+    <g fill="none" stroke="url(#wingGold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M99 48C73 43 48 31 12 8c18 31 43 51 82 58M98 57C67 57 43 53 18 39c19 27 44 39 80 39M99 67C68 72 45 72 28 67c17 21 39 29 72 27"/>
+     <path d="M121 48c26-5 51-17 87-40-18 31-43 51-82 58M122 57c31 0 55-4 80-18-19 27-44 39-80 39M121 67c31 5 54 5 71 0-17 21-39 29-72 27"/>
+     <path d="M110 8v83M100 15h20M102 27h16"/>
+    </g>
+    <circle cx="110" cy="46" r="19" fill="url(#wingGold)" stroke="#fff0bd" stroke-width="2"/>
+    <circle cx="110" cy="46" r="10" fill="#13232b" stroke="#8c672e" stroke-width="2"/>
+    <path d="M110 29v-9m-8 28h16m-8 17v22m-8 0h16" stroke="#e8bd67" stroke-width="3" stroke-linecap="round"/>
+   </svg>
+   <div><div class="brand-kicker">PERSIAN DIGITAL GOLD</div><div class="brand-name">DARIK <span>داریک</span></div><div class="brand-sub">میراث زرین هخامنشی • آینده روی گرام</div></div>
+  </div>
+  <div class="head-actions">
+   <button class="btn tq" id="wbtn" onclick="connect()">◈ تون‌کیپر (اختیاری)</button>
+   <div class="head-status"><span class="lvb">♛ سطح <b id="lv">۱</b></span><span class="st" id="st">آفلاین</span></div>
+  </div>
  </div>
- <span class="pill" id="uppill"></span>
- <svg class="wings" viewBox="0 0 120 26"><path d="M52 13C42 13 28 10 8 3M52 13C42 15 30 16 14 18M52 13C44 13 34 13 20 11M68 13C78 13 92 10 112 3M68 13C78 15 90 16 106 18M68 13C76 13 86 13 100 11"/><circle cx="60" cy="13" r="5"/><path d="M60 18v5M55 23h10"/></svg>
- <div class="plate"><small>ASSETS</small><div class="amt"><span id="assets">۰</span><i>DRK</i></div></div>
- <div class="earn"><span id="pend">+۰</span><i>DRK</i></div>
- <div class="stage"><button class="rb" onclick="toast('تا سطح ۲۰۰ ماینر فقط وقتی اپ باز است کار می‌کند؛ از ۲۰۰ به بعد در پس‌زمینه هم کار می‌کند')">؟</button><div class="coin" id="coin"><b>DRK</b></div><button class="rb" onclick="copyInv()">↗</button></div>
- <div id="ctrl">
+ <div class="network-strip"><span class="net-pulse"></span><span>شبکه داریک</span><b>GRAM BLOCKCHAIN</b><span class="net-divider"></span><span class="pill" id="uppill"></span></div>
+ <div class="balance-panel">
+  <div class="balance-label"><span>موجودی دارایی</span><small>DRK WALLET ASSETS</small></div>
+  <div class="plate"><div class="amt"><span id="assets">۰</span><i>DRK</i></div></div>
+  <div class="pending-row"><span>پاداش در انتظار دریافت</span><strong><span id="pend">+۰</span> <small>DRK</small></strong></div>
+ </div>
+ <div class="miner-console">
+  <div class="console-heading"><span>مرکز استخراج</span><small>MINING CORE • MK-I</small></div>
+  <div class="stage"><button class="rb" onclick="toast('تا سطح ۲۰۰ ماینر فقط وقتی اپ باز است کار می‌کند؛ از ۲۰۰ به بعد در پس‌زمینه هم کار می‌کند')">؟</button><div class="coin" id="coin"><b>DRK</b></div><button class="rb" onclick="copyInv()">↗</button></div>
+  <div class="console-caption"><span class="console-dot"></span> هسته استخراج داریک <b>ACTIVE DESIGN</b></div>
+ </div>
+ <div id="ctrl" class="mining-controls">
   <div class="bolt" onclick="start()"><div class="bi">⚡</div><div class="bar"><i id="barfill"></i><span id="bartxt"></span></div></div>
-  <button class="claim" onclick="claim()">CLAIM</button>
+  <button class="claim" onclick="claim()">دریافت پاداش استخراج <span>CLAIM DRK</span></button>
  </div>
  <div class="card" id="gate" style="display:block"><b style="color:var(--gold);font-size:18px">شروع ایردراپ داریک</b>
   <div class="card" style="margin:10px 0 0;padding:10px"><div class="ic" style="width:44px;height:44px;font-size:18px" id="g1">✓</div><div class="g"><b>ورود با حساب تلگرام</b><small id="tgstatus">در حال بررسی حساب تلگرام…</small></div></div>
