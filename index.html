@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>داریک | DARIK</title>
-<script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://unpkg.com/@tonconnect/ui@5.0.4/dist/tonconnect-ui.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&family=Cinzel:wght@700;800&display=swap">
 <style>
@@ -384,6 +385,32 @@ button:active{filter:brightness(1.12)}
 </nav>
 </div>
 <script>
+/* Telegram Mini App bootstrap — Stage 2 */
+(function () {
+  try {
+    var tg = window.Telegram && window.Telegram.WebApp;
+    if (!tg) {
+      window.DARIK_TG = { inTelegram: false, initData: "", user: null };
+      return;
+    }
+    tg.ready();
+    tg.expand();
+    try { tg.setHeaderColor("#050a10"); } catch (_) {}
+    try { tg.setBackgroundColor("#050a10"); } catch (_) {}
+    window.DARIK_TG = {
+      inTelegram: true,
+      initData: tg.initData || "",
+      user: (tg.initDataUnsafe && tg.initDataUnsafe.user) || null,
+      platform: tg.platform || "unknown",
+      version: tg.version || ""
+    };
+  } catch (error) {
+    console.error("Telegram WebApp bootstrap failed", error);
+    window.DARIK_TG = { inTelegram: false, initData: "", user: null };
+  }
+})();
+</script>
+<script>
 var CFG={minW:1000,fee:1,maxLvl:630,bgLvl:200,sess:7200,refBonus:5};
 var S={bal:0,pend:0,earned:0,today:0,peak:1,lvl:1,until:0,inv:0,refReady:0,ok:false,mining:false,snd:false,wallet:"",hist:[],tasks:{},pts:[],last:Date.now()};
 try{var sv=localStorage.getItem("darik2");if(sv)S=Object.assign(S,JSON.parse(sv))}catch(e){}
@@ -477,7 +504,7 @@ function drawFriends(){$("refs").textContent=fp(S.inv)+" تکمیل‌شده •
 function claimRef(){if(!S.refReady)return;var a=S.refReady*CFG.refBonus;S.bal+=a;S.refReady=0;toast("+"+nf.format(a)+" DRK پاداش دعوت");drawFriends();render();save()}
 function simInv(){S.inv++;S.refReady++;toast("دعوت آزمایشی ثبت شد");drawFriends();save()}
 function copyInv(){try{navigator.clipboard.writeText($("inv").textContent)}catch(e){}toast("لینک دعوت کپی شد")}
-function uid(){try{var u=window.Telegram.WebApp.initDataUnsafe.user;if(u)return String(u.id)}catch(e){}return "نسخه نمایشی"}
+function uid(){try{var u=window.DARIK_TG&&window.DARIK_TG.user;if(u)return String(u.id)}catch(e){}return "نسخه نمایشی"}
 function tsnd(){S.snd=!S.snd;drawProfile();save();beep()}
 function drawProfile(){$("uid").textContent=uid();$("snd").textContent=S.snd?"روشن — برای خاموش‌کردن لمس کنید":"بی‌صدا — برای روشن‌کردن لمس کنید";$("sic").textContent=S.snd?"🔊":"🔇"}
 function openW(){$("wav").textContent=nf.format(S.bal);$("wmin").textContent=nf.format(CFG.minW);$("wfee").textContent=nf.format(CFG.fee);$("wm").classList.add("on")}
