@@ -319,7 +319,7 @@ button:active{filter:brightness(1.12)}
 <main>
 <section class="tab on" id="t-mine">
  <div class="top">
-  <button class="btn tq" id="wbtn" onclick="connect()">◈ اتصال تون‌کیپر</button>
+  <button class="btn tq" id="wbtn" onclick="connect()">◈ تون‌کیپر (اختیاری)</button>
   <div><span class="lvb">♛ سطح <b id="lv">۱</b></span><span class="st" id="st">آفلاین</span></div>
  </div>
  <span class="pill" id="uppill"></span>
@@ -331,10 +331,10 @@ button:active{filter:brightness(1.12)}
   <div class="bolt" onclick="start()"><div class="bi">⚡</div><div class="bar"><i id="barfill"></i><span id="bartxt"></span></div></div>
   <button class="claim" onclick="claim()">CLAIM</button>
  </div>
- <div class="card" id="gate" style="display:block"><b style="color:var(--gold);font-size:18px">فعال‌سازی ماینر (فقط یک‌بار)</b>
-  <div class="card" style="margin:10px 0 0;padding:10px"><div class="ic" style="width:44px;height:44px;font-size:18px" id="g1">۱</div><div class="g">اتصال تون‌کیپر</div><button class="btn" onclick="connect()">اتصال</button></div>
-  <div class="card" style="margin:8px 0 0;padding:10px"><div class="ic" style="width:44px;height:44px;font-size:18px" id="g2">۲</div><div class="g">انجام ماموریت‌ها<small id="g2t"></small></div><button class="btn" onclick="go('tasks')">برو</button></div>
-  <div class="cap"><div class="g" style="margin-top:6px">۳. حل کپچا: <b id="capq"></b></div><input id="capa" type="number" inputmode="numeric" placeholder="پاسخ"><button class="claim" style="font-size:18px;padding:14px" onclick="solveCap()">فعال‌سازی ماینر</button></div>
+ <div class="card" id="gate" style="display:block"><b style="color:var(--gold);font-size:18px">شروع ایردراپ داریک</b>
+  <div class="card" style="margin:10px 0 0;padding:10px"><div class="ic" style="width:44px;height:44px;font-size:18px" id="g1">✓</div><div class="g"><b>ورود با حساب تلگرام</b><small id="tgstatus">در حال بررسی حساب تلگرام…</small></div></div>
+  <div class="cap"><div class="g" style="margin-top:6px">۲. تأیید کپچا: <b id="capq"></b></div><input id="capa" type="number" inputmode="numeric" placeholder="پاسخ"><button class="claim" style="font-size:18px;padding:14px" onclick="solveCap()">شروع استخراج</button></div>
+  <p class="note">برای شروع استخراج، اتصال تون‌کیپر لازم نیست. کیف‌پول فقط برای قابلیت‌هایی مثل پرداخت و برداشت استفاده می‌شود.</p>
  </div>
 </section>
 
@@ -351,7 +351,7 @@ button:active{filter:brightness(1.12)}
 
 <section class="tab" id="t-friends"><h1>دوستان</h1><p>دوستانت را دعوت کن و سرعت استخراج را بالا ببر!</p><div class="ln"></div>
  <div class="card"><div class="ic">🏆</div><div class="g"><b>کارت گواهی اشتراک</b><small>کارت رسمی عضو خانواده داریک را بساز</small></div><button class="btn" onclick="toast('به‌زودی')">ساخت</button></div>
- <div class="card"><div class="ic">🔗</div><div class="g"><b>لینک دعوت شما</b><small id="inv" style="direction:ltr;text-align:right">https://t.me/DARIK_bot?start=ref123</small></div><button class="btn" onclick="copyInv()">کپی</button></div>
+ <div class="card"><div class="ic">🔗</div><div class="g"><b>لینک دعوت شما</b><small id="inv" style="direction:ltr;text-align:right">https://t.me/DarikQuestBot?start=ref</small></div><button class="btn" onclick="copyInv()">کپی</button></div>
  <div class="card"><div class="ic">👥</div><div class="g"><b>دعوت‌های شما</b><small id="refs"></small></div><button class="btn" onclick="toast('دعوت‌ها بعد از اتصال به سرور')">باز کردن</button></div>
  <div class="card"><div class="ic">🎁</div><div class="g"><b>پاداش دعوت</b><small id="rr"></small></div><button class="btn" id="rrb" onclick="claimRef()">دریافت</button></div>
  <div class="card"><div class="ic">⏳</div><div class="g"><b>کیف تیم <span style="color:var(--tq);font-size:13px">● درحال استخراج</span></b><small>۰ DRK • سهم ۱٪ از درآمد شبکه شما</small></div><button class="btn off" disabled>دریافت</button></div>
@@ -450,7 +450,7 @@ function render(){
  $("bartxt").textContent=S.mining?fmtT(rem)+" • "+nf2.format(th(S.lvl)*curMult())+" TH/s":"لمس کنید تا ماینر روشن شود";
  $("coin").classList.toggle("on",S.mining);
  $("ctrl").style.display=S.ok?"block":"none";$("gate").style.display=S.ok?"none":"block";
- if(!S.ok){$("g1").style.borderColor=S.wallet?"var(--tq)":"var(--gold)";$("g2").style.borderColor=nT()===TASKS.length?"var(--tq)":"var(--gold)";$("g2t").textContent=fp(nT())+" از "+fp(TASKS.length);$("capq").textContent=fp(CAP.a)+" + "+fp(CAP.b)+" = ؟"}
+ if(!S.ok){$("g1").style.borderColor=(window.DARIK_TG&&window.DARIK_TG.user)?"var(--tq)":"var(--gold)";$("tgstatus").textContent=(window.DARIK_TG&&window.DARIK_TG.user)?"حساب تلگرام شناسایی شد":"پیش‌نمایش مرورگر؛ برای ثبت‌نام واقعی از داخل ربات باز کنید";$("capq").textContent=fp(CAP.a)+" + "+fp(CAP.b)+" = ؟"}
  if(S.wallet){$("wbtn").textContent="◈ "+S.wallet.slice(0,6)+"…"+S.wallet.slice(-4)}else{$("wbtn").textContent="◈ اتصال تون‌کیپر"}
  $("p_as").textContent=nf.format(assets());$("p_pool").textContent=nf.format(S.bal)+" DRK";
 }
@@ -476,9 +476,9 @@ function connect(){
  if(!tonConnectUI){toast("اتصال کیف‌پول آماده نیست؛ صفحه را دوباره باز کنید");return}
  tonConnectUI.openModal().catch(function(e){console.error("TON Connect modal error",e);toast("باز کردن تون‌کیپر ناموفق بود")});
 }
-function solveCap(){if(!S.wallet){toast("اول تون‌کیپر را وصل کنید");return}if(nT()<TASKS.length){toast("همه ماموریت‌ها را انجام دهید");return}
+function solveCap(){if(window.DARIK_TG&&window.DARIK_TG.inTelegram&&!window.DARIK_TG.user){toast("حساب تلگرام شناسایی نشد؛ ربات را دوباره باز کنید");return}
  if(parseInt($("capa").value,10)!==CAP.a+CAP.b){toast("پاسخ کپچا درست نیست");CAP.a=2+Math.floor(Math.random()*8);CAP.b=2+Math.floor(Math.random()*8);$("capa").value="";render();return}
- S.ok=true;toast("ماینر برای همیشه فعال شد");render();save()}
+ S.ok=true;toast("کپچا تأیید شد؛ استخراج فعال شد");render();save()}
 var CD=3600*1000;
 function drawTasks(){var h="";TASKS.forEach(function(t,i){var left=(S.tasks[i]||0)+CD-Date.now(),w=left>0;
  h+='<div class="card"><div class="ic">'+t[0]+'</div><div class="g"><b>'+t[1]+'</b>'+(t[2]?'<small>'+t[2]+'</small>':'')+'<span class="rw">+'+nf.format(t[3])+' DRK</span></div><button class="btn'+(w?' off':'')+'" '+(w?'disabled':'')+' onclick="doTask('+i+')">'+(w?fmtT(left):t[4])+'</button></div>'});
