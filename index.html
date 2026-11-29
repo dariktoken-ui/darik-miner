@@ -713,10 +713,17 @@ function need(l){return l<=1?0:costAt(l-1)}
 function lvlOf(a){var lo=1,hi=CFG.maxLvl;while(lo<hi){var m=(lo+hi+1)>>1;if(need(m)<=a)lo=m;else hi=m-1}return lo}
 function assets(){return S.bal}
 function curMult(){if(!S.mining||S.lvl<CFG.bgLvl)return 1;var T=CFG.sess*1000,f=(Date.now()-(S.until-T))/T;return 1-0.6*Math.max(0,Math.min(1,f))}
-function earn(now){var to=Math.min(now,S.until),t0=S.last;if(to<=t0)return 0;var dt=(to-t0)/1000;
- if(S.lvl<CFG.bgLvl){if(document.hidden||(now-S.last)>3000)return 0;return rate()*dt}
- var T=CFG.sess*1000,s0=S.until-T,f0=Math.max(0,Math.min(1,(t0-s0)/T)),f1=Math.max(0,Math.min(1,(to-s0)/T));
- return rate()*dt*(1-0.6*(f0+f1)/2)}
+function earn(now){
+ var t0=Number(S.last)||now;
+ var to=Math.min(now,Number(S.until)||now);
+ if(to<=t0)return 0;
+ var dt=(to-t0)/1000;
+ if(S.lvl<CFG.bgLvl)return rate()*dt;
+ var T=CFG.sess*1000,s0=S.until-T;
+ var f0=Math.max(0,Math.min(1,(t0-s0)/T));
+ var f1=Math.max(0,Math.min(1,(to-s0)/T));
+ return rate()*dt*(1-0.6*(f0+f1)/2);
+}
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2400)}
 function beep(){if(!S.snd)return;try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.12)}catch(e){}}
 function go(n){document.querySelectorAll(".tab").forEach(function(e){e.classList.remove("on")});$("t-"+n).classList.add("on");document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===n)});$("t-"+n).parentNode.scrollTop=0;
@@ -804,10 +811,26 @@ function doW(){var a=parseFloat($("wamt").value);
  S.bal-=a;S.hist.push({a:a,d:new Date().toISOString().replace("T"," ").slice(0,19),w:S.wallet});closeM();toast("درخواست برداشت ثبت شد");render();save()}
 function openH(){var h="";S.hist.slice().reverse().forEach(function(x){h+='<div class="h"><div class="t"><span>'+x.a.toFixed(4)+' DRK</span><span class="chip" style="font-size:12px">PENDING</span></div>Requested: '+x.a.toFixed(4)+' DRK<br>Fee: '+CFG.fee+' GRAM<br>Receive: '+x.a.toFixed(4)+' DRK<br>Date: '+x.d+'<br>Wallet: '+x.w+'<br>TX: —</div>'});
  $("hist").innerHTML=h||'<div class="note">هنوز برداشتی ثبت نشده</div>';$("hm").classList.add("on")}
-setInterval(function(){var now=Date.now();
- if(S.mining){var g=earn(now);S.pend+=g;S.earned+=g;S.today+=g;if(now>=S.until){S.mining=false;toast("جلسه ۲ ساعته تمام شد؛ دوباره روشن کنید");save()}}
- S.last=now;if(!S.pts.length||now-S.pts[S.pts.length-1][0]>=60000){S.pts.push([now,S.earned]);while(S.pts[0][0]<now-864e5)S.pts.shift()}
- render()},1000);
+setInterval(function(){
+ var now=Date.now();
+ if(S.mining){
+  var end=Math.min(now,Number(S.until)||now);
+  var g=earn(end);
+  if(g>0){S.pend+=g;S.earned+=g;S.today+=g}
+  S.last=end;
+  if(now>=S.until){
+   S.mining=false;
+   S.last=now;
+   toast("جلسه ۲ ساعته تمام شد؛ دوباره روشن کنید");
+   save();
+  }
+ }else{S.last=now}
+ if(!S.pts.length||now-S.pts[S.pts.length-1][0]>=60000){
+  S.pts.push([now,S.earned]);
+  while(S.pts.length>1&&S.pts[0][0]<now-864e5)S.pts.shift();
+ }
+ render();
+},1000);
 setInterval(save,5000);document.addEventListener("visibilitychange",save);
 S.wallet="";initTonConnect();
 render();
