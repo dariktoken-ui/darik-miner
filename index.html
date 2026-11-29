@@ -470,6 +470,37 @@ main{padding:0 15px 24px!important}
 @media(min-width:600px){#app{border-inline:1px solid #b58b4c30!important}}
 @media(max-width:370px){main{padding-inline:11px!important}.darik-head{margin-inline:-11px!important;padding-inline:12px!important}.achaemenid-mark{width:62px!important}.brand-name{font-size:22px!important}.machine-bank.photo-bank{aspect-ratio:1.38!important}.head-actions .btn{font-size:9px!important;padding:8px!important}}
 
+
+/* DARIK FORGE — structural mining console redesign */
+.forge-console{position:relative;margin:14px 0 16px;padding:13px;border:1px solid #b88e4e88;border-radius:24px;background:linear-gradient(145deg,#142b37 0%,#0a1722 55%,#071019 100%);box-shadow:0 18px 44px #000b,inset 0 1px #ffffff19;overflow:hidden}
+.forge-console:before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#f5d99a,transparent)}
+.forge-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 12px}
+.forge-eyebrow{display:block;color:#72d9ce;font:800 8px/1.5 Cinzel,serif;letter-spacing:1.6px}
+.forge-head h2{margin:3px 0 0;color:#f5e2b9;font-size:18px;font-weight:800}
+.forge-level{padding:7px 10px;border:1px solid #d4ae6b66;border-radius:10px;background:#08141e;color:#9db5b2;font:700 9px Cinzel,serif;letter-spacing:1px}
+.forge-level b{color:#e9c477}
+.forge-visual{position:relative;height:clamp(205px,58vw,270px);min-height:205px;border:1px solid #d2aa68;border-radius:17px;overflow:hidden;background:#06111a;box-shadow:0 12px 28px #000b,0 0 0 3px #e8bd6710}
+.forge-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;filter:saturate(1.12) contrast(1.12) brightness(.88);transform:scale(1.015)}
+.forge-shade{position:absolute;inset:0;background:linear-gradient(180deg,#06121a33 0%,transparent 30%,#06121a1a 50%,#06121aee 100%),linear-gradient(90deg,#06121a70 0%,transparent 65%)}
+.forge-live{position:absolute;top:11px;right:11px;display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #6bdcca88;border-radius:9px;background:#061c20df;color:#b6e9dd;font:800 8px Cinzel,serif;letter-spacing:.8px}
+.forge-live i,.forge-foot i{width:6px;height:6px;border-radius:50%;background:#63e7ca;box-shadow:0 0 10px #63e7ca;display:inline-block}
+.forge-live b{padding-left:6px;border-left:1px solid #6bdcca55;color:#6ce4d2}
+.forge-overlay-copy{position:absolute;right:14px;bottom:15px;display:flex;flex-direction:column;gap:3px;color:#fff1d1;text-shadow:0 2px 12px #000}
+.forge-overlay-copy span{font-size:10px;color:#b8d6cf}
+.forge-overlay-copy strong{font-size:21px;font-weight:800;line-height:1.35}
+.forge-overlay-copy small{font:700 8px Cinzel,serif;letter-spacing:1.4px;color:#e9c477}
+.forge-corner{position:absolute;left:12px;bottom:14px;width:38px;height:42px;display:grid;place-content:center;text-align:center;border:1px solid #e9c47788;border-radius:9px;background:#07131bd9;color:#e9c477;font:700 8px Cinzel,serif;line-height:1.1;letter-spacing:1px}
+.forge-corner b{font-size:16px}
+.forge-telemetry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.forge-stat{min-width:0;padding:10px 7px 9px;border:1px solid #477c7c66;border-radius:12px;background:linear-gradient(145deg,#102630,#091720);text-align:center}
+.forge-stat span,.forge-stat small{display:block;color:#8eaaa8;font-size:9px}
+.forge-stat b{display:block;margin:4px 0 2px;color:#f0d49a;font:800 12px Cinzel,serif;white-space:nowrap}
+.forge-stat small{font:700 7px Cinzel,serif;letter-spacing:.7px;color:#60cfc3}
+.forge-foot{display:flex;justify-content:space-between;gap:8px;padding:10px 2px 0;color:#a7bfba;font-size:9px}
+.forge-foot span:first-child{display:flex;align-items:center;gap:6px}
+.forge-foot span:last-child{font:700 7px Cinzel,serif;letter-spacing:.8px;color:#8f9f9c}
+@media(max-width:360px){.forge-console{padding:10px}.forge-visual{height:205px}.forge-overlay-copy strong{font-size:18px}.forge-stat{padding-inline:4px}.forge-stat b{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -541,18 +572,29 @@ main{padding:0 15px 24px!important}
   <div class="plate"><div class="amt"><span id="assets">۰</span><i>DRK</i></div></div>
   <div class="pending-row"><span>پاداش در انتظار دریافت</span><strong><span id="pend">+۰</span> <small>DRK</small></strong></div>
  </div>
- <div class="miner-console" id="minerConsole">
-  <div class="console-heading"><span>مرکز استخراج داریک</span><small>ASIC MINER ARRAY • MK-I</small></div>
-  <div class="stage machine-stage"><button class="rb" onclick="toast('تا سطح ۲۰۰ ماینر فقط وقتی اپ باز است کار می‌کند؛ از ۲۰۰ به بعد در پس‌زمینه هم کار می‌کند')">؟</button>
-   <div class="machine-bank photo-bank" aria-label="تصویر واقعی‌نمای فارم استخراج داریک">
-    <img class="miner-photo" src="./assets/darik-mining-farm.jpg" alt="ردیف دستگاه‌های صنعتی استخراج در فارم داریک" />
-    <span class="photo-live"><i></i> LIVE MINING FARM</span>
-   </div>
-   <button class="rb" onclick="copyInv()">↗</button>
+ <section class="forge-console" id="minerConsole" aria-label="کنسول استخراج داریک">
+  <div class="forge-head">
+   <div><span class="forge-eyebrow">DARIK • INDUSTRIAL MINING</span><h2>مرکز استخراج</h2></div>
+   <div class="forge-level">ASIC <b>MK–01</b></div>
   </div>
-  <div class="machine-readout"><span>DRK ASIC • SHA-256 CORE</span><b id="machineState">STANDBY</b></div>
-  <div class="console-caption"><span class="console-dot"></span> آرایهٔ دستگاه‌های استخراج داریک <b>MINER ARRAY</b></div>
- </div>
+  <div class="forge-visual">
+   <img src="./assets/darik-mining-farm.jpg" alt="ردیف دستگاه‌های صنعتی استخراج در فارم داریک" class="forge-photo">
+   <div class="forge-shade"></div>
+   <div class="forge-live"><i></i><span>MINING FACILITY</span><b>LIVE VIEW</b></div>
+   <div class="forge-overlay-copy">
+    <span>مزرعه استخراج داریک</span>
+    <strong>قدرت در هر هش</strong>
+    <small>SHA-256 COMPUTE ARRAY</small>
+   </div>
+   <div class="forge-corner">DRK<br><b>01</b></div>
+  </div>
+  <div class="forge-telemetry">
+   <div class="forge-stat"><span>شبکه</span><b>GRAM</b><small>BLOCKCHAIN</small></div>
+   <div class="forge-stat"><span>هسته استخراج</span><b>SHA-256</b><small>ASIC SYSTEM</small></div>
+   <div class="forge-stat"><span>وضعیت دستگاه</span><b id="machineState">STANDBY</b><small>MINER STATUS</small></div>
+  </div>
+  <div class="forge-foot"><span><i></i> پایش کنسول داریک</span><span>SECURE MINING INTERFACE</span></div>
+ </section>
  <div id="ctrl" class="mining-controls">
   <div class="bolt" onclick="start()"><div class="bi">⚡</div><div class="bar"><i id="barfill"></i><span id="bartxt"></span></div></div>
   <button class="claim" onclick="claim()">دریافت پاداش استخراج <span>CLAIM DRK</span></button>
