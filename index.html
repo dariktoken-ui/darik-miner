@@ -501,6 +501,31 @@ main{padding:0 15px 24px!important}
 .forge-foot span:last-child{font:700 7px Cinzel,serif;letter-spacing:.8px;color:#8f9f9c}
 @media(max-width:360px){.forge-console{padding:10px}.forge-visual{height:205px}.forge-overlay-copy strong{font-size:18px}.forge-stat{padding-inline:4px}.forge-stat b{font-size:10px}}
 
+
+/* Refined mobile-first mining dashboard */
+.forge-console{margin:12px 0 15px;padding:12px;border:1px solid #354e58;border-radius:22px;background:linear-gradient(155deg,#132632,#09131c 78%);box-shadow:0 14px 32px #0007;}
+.forge-head{padding:3px 2px 12px;}
+.forge-title h2{margin:3px 0 0;font-size:21px;color:#f4e5c4;}
+.forge-title p{margin:1px 0 0;text-align:right;color:#9eb3b8;font-size:12px;}
+.forge-eyebrow{font-size:9px;letter-spacing:1.7px;color:#65d9ce;font-weight:800;}
+.forge-level{display:flex;align-items:center;gap:7px;border:1px solid #b58b4c66;border-radius:12px;padding:8px 11px;background:#08141d;color:#aabdc0;font-size:12px;}
+.forge-level b{font-size:19px;color:#f0d49a;}
+.forge-visual{height:clamp(190px,54vw,245px);min-height:190px;border:1px solid #4a7278;border-radius:16px;box-shadow:inset 0 0 0 1px #ffffff0b,0 10px 22px #0007;}
+.forge-photo{object-position:center 52%;filter:brightness(.78) contrast(1.08) saturate(.9);}
+.forge-shade{background:linear-gradient(180deg,#06121a18 0%,#06121a08 35%,#06121ae8 100%);}
+.forge-live{top:10px;right:10px;border-radius:20px;padding:6px 10px;background:#071b20e8;border-color:#4eaaa088;font:700 10px Vazirmatn,sans-serif;letter-spacing:0;}
+.forge-overlay-copy{right:14px;bottom:13px;gap:1px;}
+.forge-overlay-copy small{font:500 11px Vazirmatn,sans-serif;letter-spacing:0;color:#b9c9c8;}
+.forge-overlay-copy strong{font-size:27px;line-height:1.25;color:#fff0c5;}
+.forge-overlay-copy em{font:700 12px Cinzel,serif;color:#70e4d4;font-style:normal;}
+.forge-overlay-copy>span{font-size:10px;color:#a9c0bd;}
+.forge-telemetry{gap:8px;margin-top:9px;}
+.forge-stat{padding:9px 5px;border-radius:12px;background:#0b1b25;border-color:#34545c;}
+.forge-stat span{font-size:10px;}
+.forge-stat b{font:700 12px Vazirmatn,sans-serif;color:#e9d6a8;}
+.forge-stat small{display:none;}
+.forge-foot{display:none;}
+@media(max-width:360px){.forge-console{padding:9px}.forge-visual{height:190px}.forge-overlay-copy strong{font-size:24px}}
 </style>
 </head>
 <body>
@@ -574,26 +599,20 @@ main{padding:0 15px 24px!important}
  </div>
  <section class="forge-console" id="minerConsole" aria-label="کنسول استخراج داریک">
   <div class="forge-head">
-   <div><span class="forge-eyebrow">DARIK • INDUSTRIAL MINING</span><h2>مرکز استخراج</h2></div>
-   <div class="forge-level">ASIC <b>MK–01</b></div>
+   <div class="forge-title"><span class="forge-eyebrow">DARIK MINING</span><h2>استخراج داریک</h2><p>کنترل و پایش ماینر</p></div>
+   <div class="forge-level"><span>سطح</span><b id="lvForge">۱</b></div>
   </div>
   <div class="forge-visual">
-   <img src="./assets/darik-mining-farm.jpg" alt="ردیف دستگاه‌های صنعتی استخراج در فارم داریک" class="forge-photo">
+   <img src="./assets/darik-mining-farm.jpg" alt="نمای فارم استخراج داریک" class="forge-photo">
    <div class="forge-shade"></div>
-   <div class="forge-live"><i></i><span>MINING FACILITY</span><b>LIVE VIEW</b></div>
-   <div class="forge-overlay-copy">
-    <span>مزرعه استخراج داریک</span>
-    <strong>قدرت در هر هش</strong>
-    <small>SHA-256 COMPUTE ARRAY</small>
-   </div>
-   <div class="forge-corner">DRK<br><b>01</b></div>
+   <div class="forge-live"><i></i><span id="machineState">آماده به کار</span></div>
+   <div class="forge-overlay-copy"><small>قدرت استخراج</small><strong><span id="forgeRate">۱٫۰۰</span> <em>TH/s</em></strong><span>توان ماینر فعلی</span></div>
   </div>
   <div class="forge-telemetry">
-   <div class="forge-stat"><span>شبکه</span><b>GRAM</b><small>BLOCKCHAIN</small></div>
-   <div class="forge-stat"><span>هسته استخراج</span><b>SHA-256</b><small>ASIC SYSTEM</small></div>
-   <div class="forge-stat"><span>وضعیت دستگاه</span><b id="machineState">STANDBY</b><small>MINER STATUS</small></div>
+   <div class="forge-stat"><span>وضعیت</span><b id="forgeStatus">آفلاین</b></div>
+   <div class="forge-stat"><span>زمان باقی‌مانده</span><b id="forgeTimer">۰۲:۰۰:۰۰</b></div>
+   <div class="forge-stat"><span>شبکه</span><b>GRAM</b></div>
   </div>
-  <div class="forge-foot"><span><i></i> پایش کنسول داریک</span><span>SECURE MINING INTERFACE</span></div>
  </section>
  <div id="ctrl" class="mining-controls">
   <div class="bolt" onclick="start()"><div class="bi">⚡</div><div class="bar"><i id="barfill"></i><span id="bartxt"></span></div></div>
