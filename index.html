@@ -352,6 +352,26 @@ button:active{filter:brightness(1.12)}
 #gate>.card{width:100%}
 @media(max-width:370px){.achaemenid-mark{width:105px}.brand-name{font-size:25px}.head-actions .btn{font-size:10px;padding-inline:8px}.head-status .lvb,.head-status .st{font-size:9px;padding:5px 7px}}
 
+
+/* DARIK ASIC miner array — animated hardware presentation */
+.machine-stage{gap:5px;margin:12px -3px 8px;min-height:130px}
+.machine-bank{display:flex;align-items:center;justify-content:center;gap:0;flex:1;min-width:0;height:126px;overflow:hidden}
+.rig-unit{position:relative;width:34%;max-width:112px;min-width:0;aspect-ratio:4/3;filter:drop-shadow(0 8px 8px #000b);transform:perspective(400px) rotateY(-5deg)}
+.rig-unit svg{width:100%;height:100%;display:block;overflow:visible}
+.rig-unit.side{opacity:.76;transform:scale(.84) perspective(400px) rotateY(-8deg)}
+.rig-unit.main-rig{z-index:2;width:39%;max-width:130px;transform:scale(1.12)}
+.rig-unit .fan{position:absolute;left:47%;top:51%;width:22%;aspect-ratio:1;border-radius:50%;border:1px solid #bffcf0;background:repeating-conic-gradient(from 0deg,#d8fff4 0 8deg,#167f83 9deg 27deg,#09212d 28deg 45deg);box-shadow:0 0 9px #4fffe4a8;transform:translate(-50%,-50%)}
+.rig-unit .fan:after{content:"";position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle,#fff5c8,#34d8ca 60%,#09212d);border:1px solid #fff2bd}
+.rig-led{position:absolute;right:17%;bottom:17%;width:5px;height:5px;border-radius:50%;background:#e9bd61;box-shadow:0 0 8px #e9bd61}
+.machine-readout{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;margin:0 5px 6px;border:1px solid #39757a;border-radius:10px;background:#071923;color:#9db9bc;font:700 8px Cinzel,serif;letter-spacing:1px}
+.machine-readout b{color:#e8bd67;font-size:9px}
+.miner-console.is-running .rig-unit .fan{animation:fanSpin .42s linear infinite}
+.miner-console.is-running .rig-unit.side .fan{animation-duration:.56s}
+.miner-console.is-running .rig-led{background:#59ffe1;box-shadow:0 0 11px #59ffe1;animation:ledPulse .8s ease-in-out infinite alternate}
+.miner-console.is-running .machine-readout b{color:#59ffe1;text-shadow:0 0 9px #59ffe1}
+@keyframes fanSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes ledPulse{to{opacity:.35}}
+@media(max-width:370px){.machine-bank{height:108px}.machine-stage .rb{width:38px;height:38px;font-size:18px}}
 </style>
 </head>
 <body>
@@ -386,10 +406,18 @@ button:active{filter:brightness(1.12)}
   <div class="plate"><div class="amt"><span id="assets">۰</span><i>DRK</i></div></div>
   <div class="pending-row"><span>پاداش در انتظار دریافت</span><strong><span id="pend">+۰</span> <small>DRK</small></strong></div>
  </div>
- <div class="miner-console">
-  <div class="console-heading"><span>مرکز استخراج</span><small>MINING CORE • MK-I</small></div>
-  <div class="stage"><button class="rb" onclick="toast('تا سطح ۲۰۰ ماینر فقط وقتی اپ باز است کار می‌کند؛ از ۲۰۰ به بعد در پس‌زمینه هم کار می‌کند')">؟</button><div class="coin" id="coin"><b>DRK</b></div><button class="rb" onclick="copyInv()">↗</button></div>
-  <div class="console-caption"><span class="console-dot"></span> هسته استخراج داریک <b>ACTIVE DESIGN</b></div>
+ <div class="miner-console" id="minerConsole">
+  <div class="console-heading"><span>مرکز استخراج داریک</span><small>ASIC MINER ARRAY • MK-I</small></div>
+  <div class="stage machine-stage"><button class="rb" onclick="toast('تا سطح ۲۰۰ ماینر فقط وقتی اپ باز است کار می‌کند؛ از ۲۰۰ به بعد در پس‌زمینه هم کار می‌کند')">؟</button>
+   <div class="machine-bank" aria-label="دستگاه‌های ماینر داریک">
+    <div class="rig-unit side"><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#miner"/></svg><span class="fan"></span><i class="rig-led"></i></div>
+    <div class="rig-unit main-rig"><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#miner"/></svg><span class="fan"></span><i class="rig-led"></i></div>
+    <div class="rig-unit side"><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#miner"/></svg><span class="fan"></span><i class="rig-led"></i></div>
+   </div>
+   <button class="rb" onclick="copyInv()">↗</button>
+  </div>
+  <div class="machine-readout"><span>DRK ASIC • SHA-256 CORE</span><b id="machineState">STANDBY</b></div>
+  <div class="console-caption"><span class="console-dot"></span> آرایهٔ دستگاه‌های استخراج داریک <b>MINER ARRAY</b></div>
  </div>
  <div id="ctrl" class="mining-controls">
   <div class="bolt" onclick="start()"><div class="bi">⚡</div><div class="bar"><i id="barfill"></i><span id="bartxt"></span></div></div>
@@ -512,7 +540,7 @@ function render(){
  var rem=S.mining?Math.max(0,S.until-Date.now()):0;
  $("barfill").style.width=S.mining?(rem/(CFG.sess*10))+"%":"100%";
  $("bartxt").textContent=S.mining?fmtT(rem)+" • "+nf2.format(th(S.lvl)*curMult())+" TH/s":"لمس کنید تا ماینر روشن شود";
- $("coin").classList.toggle("on",S.mining);
+ $("minerConsole").classList.toggle("is-running",S.mining);$("machineState").textContent=S.mining?"MINING • ONLINE":"STANDBY • READY";
  $("ctrl").style.display=S.ok?"block":"none";$("gate").style.display=S.ok?"none":"block";
  if(!S.ok){$("g1").style.borderColor=(window.DARIK_TG&&window.DARIK_TG.user)?"var(--tq)":"var(--gold)";$("tgstatus").textContent=(window.DARIK_TG&&window.DARIK_TG.user)?"حساب تلگرام شناسایی شد":"پیش‌نمایش مرورگر؛ برای ثبت‌نام واقعی از داخل ربات باز کنید";$("capq").textContent=fp(CAP.a)+" + "+fp(CAP.b)+" = ؟"}
  if(S.wallet){$("wbtn").textContent="◈ "+S.wallet.slice(0,6)+"…"+S.wallet.slice(-4)}else{$("wbtn").textContent="◈ تون‌کیپر (اختیاری)"}
