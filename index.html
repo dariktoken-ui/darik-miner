@@ -382,6 +382,14 @@ button:active{filter:brightness(1.12)}
 .rig-unit{filter:drop-shadow(0 11px 10px #000c) drop-shadow(0 0 5px #5de4d22b)}
 .rig-unit.main-rig svg{filter:contrast(1.08) saturate(1.12)}
 .miner-console.is-running .rig-unit svg{filter:drop-shadow(0 0 7px #45e5d64a)}
+
+/* Real generated mining-farm photograph replaces the illustrative rigs */
+.machine-bank.photo-bank{position:relative;width:100%;height:190px;max-width:none;overflow:hidden;border:1px solid #9d7940;border-radius:18px;background:#06131b;box-shadow:0 10px 26px #000b,inset 0 0 0 1px #5de4d244}
+.miner-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 58%;filter:saturate(1.08) contrast(1.06)}
+.photo-live{position:absolute;left:9px;bottom:8px;display:flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #50cfc1aa;border-radius:999px;background:#041b20d9;color:#b9fff1;font:700 8px Cinzel,serif;letter-spacing:1px;box-shadow:0 2px 12px #0008}
+.photo-live i{width:6px;height:6px;border-radius:50%;background:#5bffe0;box-shadow:0 0 8px #5bffe0;animation:ledPulse .8s ease-in-out infinite alternate}
+.machine-stage{min-height:194px}
+@media(max-width:370px){.machine-bank.photo-bank{height:158px}.machine-stage{min-height:162px}}
 </style>
 </head>
 <body>
@@ -456,10 +464,9 @@ button:active{filter:brightness(1.12)}
  <div class="miner-console" id="minerConsole">
   <div class="console-heading"><span>مرکز استخراج داریک</span><small>ASIC MINER ARRAY • MK-I</small></div>
   <div class="stage machine-stage"><button class="rb" onclick="toast('تا سطح ۲۰۰ ماینر فقط وقتی اپ باز است کار می‌کند؛ از ۲۰۰ به بعد در پس‌زمینه هم کار می‌کند')">؟</button>
-   <div class="machine-bank" aria-label="دستگاه‌های ماینر داریک">
-    <div class="rig-unit side"><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#miner"/></svg><span class="fan"></span><i class="rig-led"></i></div>
-    <div class="rig-unit main-rig"><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#miner"/></svg><span class="fan"></span><i class="rig-led"></i></div>
-    <div class="rig-unit side"><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#miner"/></svg><span class="fan"></span><i class="rig-led"></i></div>
+   <div class="machine-bank photo-bank" aria-label="تصویر واقعی‌نمای فارم استخراج داریک">
+    <img class="miner-photo" src="./assets/darik-mining-farm.jpg" alt="ردیف دستگاه‌های صنعتی استخراج در فارم داریک" />
+    <span class="photo-live"><i></i> LIVE MINING FARM</span>
    </div>
    <button class="rb" onclick="copyInv()">↗</button>
   </div>
