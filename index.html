@@ -735,7 +735,7 @@ function render(){
  var rem=S.mining?Math.max(0,S.until-Date.now()):0;
  $("barfill").style.width=S.mining?(rem/(CFG.sess*10))+"%":"100%";
  $("bartxt").textContent=S.mining?fmtT(rem)+" • "+nf2.format(th(S.lvl)*curMult())+" TH/s":"لمس کنید تا ماینر روشن شود";
- $("minerConsole").classList.toggle("is-running",S.mining);$("machineState").textContent=S.mining?"MINING • ONLINE":"STANDBY • READY";
+ $("minerConsole").classList.toggle("is-running",S.mining);$("machineState").textContent=S.mining?"MINING • ONLINE":"STANDBY • READY";$("lvForge").textContent=fp(S.lvl);$("forgeRate").textContent=nf2.format(th(S.lvl)*curMult());$("forgeStatus").textContent=S.mining?"فعال":"آفلاین";$("forgeTimer").textContent=S.mining?fmtT(Math.max(0,S.until-Date.now())):"۰۲:۰۰:۰۰";$("machineState").textContent=S.mining?"در حال استخراج":"آماده به کار";
  $("ctrl").style.display=S.ok?"block":"none";$("gate").style.display=S.ok?"none":"block";
  if(!S.ok){$("g1").style.borderColor=(window.DARIK_TG&&window.DARIK_TG.user)?"var(--tq)":"var(--gold)";$("tgstatus").textContent=(window.DARIK_TG&&window.DARIK_TG.user)?"حساب تلگرام شناسایی شد":"پیش‌نمایش مرورگر؛ برای ثبت‌نام واقعی از داخل ربات باز کنید";$("capq").textContent=fp(CAP.a)+" + "+fp(CAP.b)+" = ؟"}
  if(S.wallet){$("wbtn").textContent="◈ "+S.wallet.slice(0,6)+"…"+S.wallet.slice(-4)}else{$("wbtn").textContent="◈ تون‌کیپر (اختیاری)"}
