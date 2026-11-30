@@ -595,6 +595,19 @@ nav button.on span{border-color:#75dfd1;background:linear-gradient(145deg,#1d565
 @media(prefers-reduced-motion:no-preference){.forge-console{animation:forgeIn .45s ease both}.forge-visual{transition:filter .3s,transform .3s}.forge-visual:active{transform:scale(.99)}}
 @keyframes forgeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
+
+/* DARIK 3D ASIC forge — inline hardware model */
+.forge-visual{background:radial-gradient(ellipse at 50% 74%,#2ce4d522,transparent 58%),linear-gradient(155deg,#102630,#050c13)!important}
+.forge-rig-3d{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:2px 7px 18px;filter:drop-shadow(0 12px 12px #000c) drop-shadow(0 0 10px #35dccc24);z-index:1}
+.forge-rig-3d .rig-fan-spin{transform-box:fill-box;transform-origin:169px 185px}
+#minerConsole.is-running .forge-rig-3d .rig-fan-spin{animation:darikRigSpin .55s linear infinite}
+#minerConsole.is-running .forge-rig-3d .rig-fan-second{animation-duration:.72s}
+@keyframes darikRigSpin{to{transform:rotate(360deg)}}
+.forge-shade{z-index:2;pointer-events:none;background:linear-gradient(180deg,#06121a12 0%,transparent 48%,#06121ad9 100%)!important}
+.forge-live,.forge-overlay-copy,.forge-corner{z-index:3}
+.forge-visual:before{content:"";position:absolute;z-index:2;left:12%;right:12%;bottom:12%;height:2px;background:linear-gradient(90deg,transparent,#59f5e3,#f0ca79,#59f5e3,transparent);box-shadow:0 0 14px #54e8d8;opacity:.65}
+@media(prefers-reduced-motion:reduce){#minerConsole.is-running .forge-rig-3d .rig-fan-spin{animation:none}}
+
 </style>
 </head>
 <body>
@@ -672,7 +685,47 @@ nav button.on span{border-color:#75dfd1;background:linear-gradient(145deg,#1d565
    <div class="forge-level"><span>سطح</span><b id="lvForge">۱</b></div>
   </div>
   <div class="forge-visual">
-   <img src="./assets/darik-mining-farm.jpg" alt="نمای فارم استخراج داریک" class="forge-photo">
+   <svg class="forge-rig-3d" viewBox="0 0 520 310" role="img" aria-label="دستگاه سه‌بعدی استخراج داریک">
+<defs>
+ <linearGradient id="rigFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35515a"/><stop offset=".38" stop-color="#152a36"/><stop offset="1" stop-color="#050d15"/></linearGradient>
+ <linearGradient id="rigTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".25" stop-color="#bd9149"/><stop offset=".6" stop-color="#263c46"/><stop offset="1" stop-color="#101b25"/></linearGradient>
+ <linearGradient id="rigSide"><stop stop-color="#09131c"/><stop offset=".5" stop-color="#23414b"/><stop offset="1" stop-color="#071019"/></linearGradient>
+ <radialGradient id="rigCoin"><stop stop-color="#fff0bd"/><stop offset=".42" stop-color="#e6bd68"/><stop offset=".78" stop-color="#8e6126"/><stop offset="1" stop-color="#261b0c"/></radialGradient>
+ <radialGradient id="rigFan"><stop stop-color="#d9fff6"/><stop offset=".25" stop-color="#53e5d4"/><stop offset="1" stop-color="#0b2732"/></radialGradient>
+ <filter id="rigGlow"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<ellipse cx="260" cy="275" rx="205" ry="22" fill="#36e2d2" opacity=".22" filter="url(#rigGlow)"/>
+<path d="M65 78 118 37 415 37 466 78 466 238 413 273 111 273 65 238Z" fill="#030910" stroke="#d9b36b" stroke-width="4"/>
+<path d="M65 78 118 37 415 37 466 78 421 112 111 112Z" fill="url(#rigTop)" stroke="#ffe7a5" stroke-width="2"/>
+<path d="M65 78 111 112 111 273 65 238Z" fill="url(#rigSide)" stroke="#98723a" stroke-width="2"/>
+<path d="M111 112H421V273H111Z" fill="url(#rigFace)" stroke="#74d9d0" stroke-width="2"/>
+<path d="M421 112 466 78V238L421 273Z" fill="#09141d" stroke="#c49a53" stroke-width="2"/>
+<path d="M123 124H409V260H123Z" fill="#07131d" stroke="#bd9655" stroke-width="2"/>
+<g class="rig-fan-spin">
+ <circle cx="169" cy="185" r="47" fill="#07121b" stroke="#e3c477" stroke-width="5"/>
+ <circle cx="169" cy="185" r="38" fill="#0b2631" stroke="#4be4d2" stroke-width="2"/>
+ <g transform="translate(169 185)" fill="#238d91" stroke="#b8fff1" stroke-width="1.2">
+  <path d="M0-34C22-30 28-13 8-5L2-2Z"/><path d="M34 0C30 22 13 28 5 8L2 2Z"/><path d="M0 34C-22 30-28 13-8 5L-2 2Z"/><path d="M-34 0C-30-22-13-28-5-8L-2-2Z"/>
+  <path d="M24-24C31-5 18 10 5 4L1 0Z"/><path d="M-24 24C-31 5-18-10-5-4L-1 0Z"/>
+ </g><circle cx="169" cy="185" r="9" fill="url(#rigFan)" stroke="#fff0bd"/>
+</g>
+<g class="rig-fan-spin rig-fan-second">
+ <circle cx="169" cy="185" r="47" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+</g>
+<circle cx="169" cy="185" r="53" fill="none" stroke="#43e5d4" stroke-opacity=".35" stroke-width="2"/>
+<path d="M239 128H392V245H239Z" fill="#0b1b25" stroke="#d2a95f" stroke-width="2"/>
+<circle cx="315" cy="185" r="51" fill="#050d14" stroke="#e8c777" stroke-width="4"/>
+<circle cx="315" cy="185" r="43" fill="url(#rigCoin)" stroke="#fff0bd" stroke-width="2"/>
+<circle cx="315" cy="185" r="35" fill="none" stroke="#76501d" stroke-width="2" stroke-dasharray="2 4"/>
+<text x="315" y="195" text-anchor="middle" font-family="Georgia,serif" font-size="37" font-weight="bold" fill="#56370e">D</text>
+<path d="M252 135h125M252 235h125" stroke="#61e8d8" stroke-width="2" opacity=".7"/>
+<path d="M90 92h15v135H90zM432 121h17v105h-17z" fill="#0a1a24" stroke="#c89d53"/>
+<g fill="#e9c477"><circle cx="82" cy="90" r="4"/><circle cx="448" cy="91" r="4"/><circle cx="82" cy="226" r="4"/><circle cx="448" cy="226" r="4"/></g>
+<path d="M126 282H405" stroke="#4ce4d4" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+<path d="M146 290H384" stroke="#e8bd67" stroke-width="2" stroke-linecap="round"/>
+<g fill="#56f4df"><circle cx="130" cy="263" r="4"/><circle cx="402" cy="263" r="4"/></g>
+<text x="315" y="224" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="bold" letter-spacing="2" fill="#fff0bd">DARIK ASIC</text>
+</svg>
    <div class="forge-shade"></div>
    <div class="forge-live"><i></i><span id="machineState">آماده به کار</span></div>
    <div class="forge-overlay-copy"><small>قدرت استخراج</small><strong><span id="forgeRate">۱٫۰۰</span> <em>TH/s</em></strong><span>توان ماینر فعلی</span></div>
