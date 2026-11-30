@@ -526,6 +526,75 @@ main{padding:0 15px 24px!important}
 .forge-stat small{display:none;}
 .forge-foot{display:none;}
 @media(max-width:360px){.forge-console{padding:9px}.forge-visual{height:190px}.forge-overlay-copy strong{font-size:24px}}
+
+/* DARIK PREMIUM REFINEMENT — mobile-first visual pass */
+:root{--bg:#050a0f;--gold:#d9b36b;--gold2:#89652e;--tq:#66d9cb;--txt:#f6f1e5;--mut:#a7b3b6;--ln:rgba(217,179,107,.22)}
+html,body{background:#050a0f}
+#app{max-width:500px;background:radial-gradient(ellipse 95% 25% at 50% 0%,#b78a3c24,transparent 75%),radial-gradient(ellipse 90% 45% at 50% 50%,#1b77751a,transparent 75%),linear-gradient(160deg,#0a1822 0%,#050a0f 58%,#09141a 100%);border-inline:1px solid #d9b36b12}
+main{padding:18px 16px 132px}
+h1{font-size:clamp(27px,7vw,34px);letter-spacing:-.5px;text-shadow:0 7px 25px #0008}
+h1+p{font-size:13px;color:#b7c6c6;letter-spacing:.1px}
+.ln{width:118px;height:1px;margin:10px auto 20px;background:linear-gradient(90deg,transparent,#e6c47c,transparent)}
+.network-strip{border:1px solid #4d77724d!important;border-radius:13px!important;background:linear-gradient(100deg,#0d252b,#111d25)!important;padding:10px 13px!important;color:#c4d3ce!important;box-shadow:0 8px 22px #0004}
+.network-strip b{color:#e7c77e!important;font-size:10px;letter-spacing:1.3px}
+.net-pulse{box-shadow:0 0 0 4px #59d9c522,0 0 12px #59d9c5!important}
+.balance-panel{margin:15px 0 14px!important;padding:16px!important;border:1px solid #d9b36b35!important;border-radius:23px!important;background:linear-gradient(145deg,#1a2c34e8,#0a151eF2)!important;box-shadow:0 16px 35px #0007,inset 0 1px #ffffff12!important}
+.balance-label{display:flex;justify-content:space-between;align-items:center;color:#e8d6aa!important;font-weight:700}
+.balance-label small{font:10px Cinzel,serif;letter-spacing:1.4px;color:#8da7a8!important}
+.plate{width:100%;margin:12px auto 8px;border:1px solid #d9b36b66;border-radius:18px;background:radial-gradient(ellipse at 50% 0,#d9b36b20,transparent 70%),linear-gradient(145deg,#101f29,#09131a);box-shadow:inset 0 1px #fff2,0 12px 28px #0006}
+.plate:before{inset:5px;border-radius:13px;border-color:#e8c87925}
+.amt{font-size:clamp(34px,10vw,46px);letter-spacing:.4px}
+.pending-row{display:flex;justify-content:space-between;align-items:center;padding:10px 2px 0;color:#aebfc0;font-size:12px}
+.pending-row strong{color:#77e4d3;font-size:17px}
+.forge-console{position:relative;overflow:hidden;margin:15px 0 14px;padding:15px;border:1px solid #d5b36b55;border-radius:24px;background:linear-gradient(150deg,#182d37,#0b1720 70%);box-shadow:0 18px 38px #0009,inset 0 1px #fff2}
+.forge-console:before{content:"";position:absolute;inset:6px;border:1px solid #d9b36b20;border-radius:18px;pointer-events:none}
+.forge-head{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;margin-bottom:12px}
+.forge-eyebrow{font:10px Cinzel,serif;letter-spacing:2.2px;color:#dfbd75}
+.forge-title h2{font-size:21px;margin:3px 0;color:#fff0c8}
+.forge-title p{font-size:11px;margin:0;color:#9eb4b7}
+.forge-level{display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;border-radius:15px;border:1px solid #d9b36b88;background:linear-gradient(145deg,#49371d,#18242a);color:#e8c77f}
+.forge-level b{font-size:20px;line-height:1.1}
+.forge-visual{height:clamp(170px,48vw,218px)!important;border-radius:17px!important;border:1px solid #477f7b!important;background:#07151d!important;box-shadow:inset 0 0 0 1px #ffffff10,0 10px 24px #0008!important}
+.forge-photo{width:100%;height:100%;object-fit:cover;filter:saturate(.78) contrast(1.08) brightness(.78)}
+.forge-shade{background:linear-gradient(0deg,#06121cf2 0%,#06121c38 55%,#06121c18 100%)!important}
+.forge-live{top:11px!important;right:11px!important;border:1px solid #d9b36b66!important;border-radius:999px!important;background:#06131bdc!important;padding:7px 10px!important;color:#e9d39d!important;font-size:10px!important;backdrop-filter:blur(10px)}
+.forge-live i{box-shadow:0 0 0 4px #65d9cb22,0 0 10px #65d9cb!important}
+.forge-overlay-copy{right:16px!important;bottom:13px!important;left:16px!important}
+.forge-overlay-copy small,.forge-overlay-copy>span{color:#b9c8c7!important;font-size:11px!important}
+.forge-overlay-copy strong{display:block;color:#fff0c5!important;font-size:31px!important;text-shadow:0 3px 15px #000}
+.forge-overlay-copy em{font-size:13px!important;color:#73e0d2!important;font-style:normal}
+.forge-telemetry{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;margin-top:10px!important}
+.forge-stat{display:flex!important;flex-direction:column!important;gap:5px!important;padding:10px 8px!important;border:1px solid #45676a77!important;border-radius:13px!important;background:#071923!important;text-align:center}
+.forge-stat span{font-size:10px!important;color:#91a9ad!important}
+.forge-stat b{font-size:12px!important;color:#f0d79e!important}
+.mining-controls{margin:14px 0 18px}
+.bolt{padding:5px;border:1px solid #d9b36b35;border-radius:18px;background:#0a1922;box-shadow:0 8px 20px #0005}
+.bolt .bi{width:48px;height:48px;border:1px solid #e0bc70;background:linear-gradient(145deg,#3b2c16,#12232a);font-size:23px}
+.bar{height:35px;border:1px solid #9c7b42;border-radius:10px;background:#06131a}
+.bar i{background:linear-gradient(90deg,#9d7538,#e2bd70,#fff0c7)}
+.bar span{font-size:11px;color:#182027}
+.claim{border-radius:14px!important;padding:15px!important;font-size:17px!important;box-shadow:0 5px 0 #765425,0 12px 24px #0006!important}
+.claim span{display:block;font:9px Cinzel,serif;letter-spacing:2px;margin-top:3px;opacity:.68}
+.card{border:1px solid #46626988;border-radius:18px;background:linear-gradient(145deg,#152b35,#0b1821);box-shadow:0 10px 24px #0006,inset 0 1px #ffffff0d}
+.ic{width:48px;height:48px;border:1px solid #c7a45e;background:radial-gradient(circle,#47371d,#10212a);font-size:21px}
+.g b{font-size:15px;color:#f3e9d2}
+.g small{font-size:11px;color:#9eb2b5;line-height:1.6}
+.btn{border-radius:11px;padding:10px 14px;font-size:13px}
+#t-tasks .card,#t-friends .card,#t-profile .card{min-height:76px}
+#t-tasks .rw{font-size:12px}
+.ban{padding:13px 15px;border-radius:18px}
+.ban h1{font-size:24px}
+.pnl{border-radius:19px}
+.chart{border-radius:14px}
+nav{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));border:1px solid #a8844b88;border-radius:20px;background:linear-gradient(145deg,#152c35f5,#07131cf7);box-shadow:0 12px 34px #000b,inset 0 1px #ffffff16;padding:7px 3px 5px}
+nav button{font-size:10px;gap:3px}
+nav button span{width:39px;height:39px;border-radius:13px;font-size:18px}
+nav button.on span{border-color:#75dfd1;background:linear-gradient(145deg,#1d5653,#10222b);box-shadow:0 0 15px #55d9ca35}
+.note{font-size:10px;line-height:1.7}
+@media(max-width:380px){main{padding-inline:12px}.forge-console{padding:12px}.forge-stat{padding:8px 4px}.forge-stat b{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.forge-console{animation:forgeIn .45s ease both}.forge-visual{transition:filter .3s,transform .3s}.forge-visual:active{transform:scale(.99)}}
+@keyframes forgeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
