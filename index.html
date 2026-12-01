@@ -63,5 +63,168 @@ nav button{padding:8px 2px;border-radius:11px;color:#829796;font-size:9px;font-w
 <div id="wm"><div class="modal"><h3>درخواست برداشت</h3><p>موجودی: <b id="wav"></b> DRK</p><p>حداقل: <b id="wmin"></b> • کارمزد: <b id="wfee"></b> GRAM</p><input id="wamt" type="number" placeholder="مقدار DRK"><button class="claim" onclick="doW()">ثبت درخواست</button><button class="btn" onclick="closeM()">بستن</button></div></div>
 <div id="hm"><div class="modal"><h3>تاریخچه برداشت</h3><div id="hist"></div><button class="btn" onclick="closeM()">بستن</button></div></div>
 </div>
-${scripts}
+<script>
+/* Telegram Mini App bootstrap — Stage 2 */
+(function () {
+  try {
+    var tg = window.Telegram && window.Telegram.WebApp;
+    if (!tg) {
+      window.DARIK_TG = { inTelegram: false, initData: "", user: null };
+      return;
+    }
+    tg.ready();
+    tg.expand();
+    try { tg.setHeaderColor("#050a10"); } catch (_) {}
+    try { tg.setBackgroundColor("#050a10"); } catch (_) {}
+    window.DARIK_TG = {
+      inTelegram: true,
+      initData: tg.initData || "",
+      user: (tg.initDataUnsafe && tg.initDataUnsafe.user) || null,
+      platform: tg.platform || "unknown",
+      version: tg.version || ""
+    };
+  } catch (error) {
+    console.error("Telegram WebApp bootstrap failed", error);
+    window.DARIK_TG = { inTelegram: false, initData: "", user: null };
+  }
+})();
+</script>
+<script>
+var CFG={minW:1000,fee:1,maxLvl:630,bgLvl:200,sess:7200,refBonus:5};
+var S={bal:0,pend:0,earned:0,today:0,peak:1,lvl:1,until:0,inv:0,refReady:0,ok:false,mining:false,snd:false,wallet:"",hist:[],tasks:{},pts:[],last:Date.now()};
+try{var sv=localStorage.getItem("darik2");if(sv)S=Object.assign(S,JSON.parse(sv))}catch(e){}
+function save(){try{localStorage.setItem("darik2",JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+var nf=new Intl.NumberFormat("fa-IR",{maximumFractionDigits:4}),nf2=new Intl.NumberFormat("fa-IR",{minimumFractionDigits:2,maximumFractionDigits:2});
+function fp(s){return String(s).replace(/\d/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})}
+function fmtT(ms){var s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return fp(h+":"+String(m).padStart(2,"0")+":"+String(c).padStart(2,"0"))}
+function th(l){return 1+0.02*(l-1)}
+function rate(){return th(S.lvl)/(72*3600)}
+function costAt(l){return Math.round(0.5*Math.pow(l,1.3)*100)/100}
+function need(l){return l<=1?0:costAt(l-1)}
+function lvlOf(a){var lo=1,hi=CFG.maxLvl;while(lo<hi){var m=(lo+hi+1)>>1;if(need(m)<=a)lo=m;else hi=m-1}return lo}
+function assets(){return S.bal}
+function curMult(){if(!S.mining||S.lvl<CFG.bgLvl)return 1;var T=CFG.sess*1000,f=(Date.now()-(S.until-T))/T;return 1-0.6*Math.max(0,Math.min(1,f))}
+function earn(now){
+ var t0=Number(S.last)||now;
+ var to=Math.min(now,Number(S.until)||now);
+ if(to<=t0)return 0;
+ var dt=(to-t0)/1000;
+ if(S.lvl<CFG.bgLvl)return rate()*dt;
+ var T=CFG.sess*1000,s0=S.until-T;
+ var f0=Math.max(0,Math.min(1,(t0-s0)/T));
+ var f1=Math.max(0,Math.min(1,(to-s0)/T));
+ return rate()*dt*(1-0.6*(f0+f1)/2);
+}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2400)}
+function beep(){if(!S.snd)return;try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.12)}catch(e){}}
+function go(n){document.querySelectorAll(".tab").forEach(function(e){e.classList.remove("on")});$("t-"+n).classList.add("on");document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===n)});$("t-"+n).parentNode.scrollTop=0;
+ if(n==="tasks")drawTasks();if(n==="miners")drawMiners();if(n==="friends")drawFriends();if(n==="profile")drawProfile()}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){go(b.dataset.t)}});
+var CAP={a:2+Math.floor(Math.random()*8),b:2+Math.floor(Math.random()*8)};
+var TASKS=[["▶","تماشای ویدیو","یکی از ویدیوهای ما را تا انتها ببینید",0.03,"تماشا"],["💬","لایک و کامنت یوتیوب","ویدیو و شورتس",0.01,"برو"],["🔁","ریتوییت در X","",0.01,"برو"],["🌐","بازدید از سایت","",0.01,"برو"],["🔥","واکنش به آخرین پست","",0.02,"برو"],["🔗","لینک کانال در بایو","لینک کانال را در بایو تلگرام نگه دارید",0.05,"برو"]];
+function nT(){var n=0;for(var i=0;i<TASKS.length;i++)if(S.tasks[i])n++;return n}
+function render(){
+ S.lvl=lvlOf(assets());if(S.lvl>S.peak)S.peak=S.lvl;
+ $("assets").textContent=nf.format(assets());$("lv").textContent=fp(S.lvl);
+ $("st").textContent=S.mining?"آنلاین":"آفلاین";$("st").className="st"+(S.mining?" on":"");
+ $("pend").textContent="+"+nf.format(S.pend);
+ var nx=need(S.lvl+1)-assets();
+ $("uppill").innerHTML=S.lvl>=CFG.maxLvl?"بالاترین سطح":"فقط <b>"+nf.format(Math.max(0,nx))+" DRK</b> تا سطح بعد";
+ var rem=S.mining?Math.max(0,S.until-Date.now()):0;
+ $("barfill").style.width=S.mining?(rem/(CFG.sess*10))+"%":"100%";
+ $("bartxt").textContent=S.mining?fmtT(rem)+" • "+nf2.format(th(S.lvl)*curMult())+" TH/s":"لمس کنید تا ماینر روشن شود";
+ $("minerConsole").classList.toggle("is-running",S.mining);$("machineState").textContent=S.mining?"MINING • ONLINE":"STANDBY • READY";$("lvForge").textContent=fp(S.lvl);$("forgeRate").textContent=nf2.format(th(S.lvl)*curMult());$("forgeStatus").textContent=S.mining?"فعال":"آفلاین";$("forgeTimer").textContent=S.mining?fmtT(Math.max(0,S.until-Date.now())):"۰۲:۰۰:۰۰";$("machineState").textContent=S.mining?"در حال استخراج":"آماده به کار";
+ $("ctrl").style.display=S.ok?"block":"none";$("gate").style.display=S.ok?"none":"block";
+ if(!S.ok){$("g1").style.borderColor=(window.DARIK_TG&&window.DARIK_TG.user)?"var(--tq)":"var(--gold)";$("tgstatus").textContent=(window.DARIK_TG&&window.DARIK_TG.user)?"حساب تلگرام شناسایی شد":"پیش‌نمایش مرورگر؛ برای ثبت‌نام واقعی از داخل ربات باز کنید";$("capq").textContent=fp(CAP.a)+" + "+fp(CAP.b)+" = ؟"}
+ if(S.wallet){$("wbtn").textContent="◈ "+S.wallet.slice(0,6)+"…"+S.wallet.slice(-4)}else{$("wbtn").textContent="◈ تون‌کیپر (اختیاری)"}
+ $("p_as").textContent=nf.format(assets());$("p_pool").textContent=nf.format(S.bal)+" DRK";
+}
+function start(){
+ if(!S.ok){toast("اول ماینر را فعال کنید");return}
+ if(S.mining){toast("ماینر آنلاین است؛ "+fmtT(S.until-Date.now())+" باقی مانده");return}
+ S.mining=true;S.last=Date.now();S.until=S.last+CFG.sess*1000;toast("ماینر ۲ ساعت آنلاین شد");render();save()}
+function claim(){if(S.pend<=0){toast("پاداشی برای دریافت نیست");return}var p=S.pend;S.bal+=p;S.pend=0;beep();toast("+"+nf.format(p)+" DRK به کیف Pool اضافه شد");render();save()}
+var tonConnectUI=null;
+function initTonConnect(){
+ try{
+  if(!window.TON_CONNECT_UI||!window.TON_CONNECT_UI.TonConnectUI){toast("کتابخانه اتصال کیف‌پول بارگذاری نشد؛ صفحه را دوباره باز کنید");return}
+  tonConnectUI=new window.TON_CONNECT_UI.TonConnectUI({manifestUrl:"https://dariktoken-ui.github.io/darik-miner/tonconnect-manifest.json"});
+  tonConnectUI.onStatusChange(function(wallet){
+   S.wallet=wallet&&wallet.account?wallet.account.address:"";
+   render();save();
+   if(S.wallet)toast("کیف‌پول با موفقیت متصل شد");
+  });
+ }catch(e){console.error("TON Connect init error",e);toast("راه‌اندازی اتصال تون‌کیپر ناموفق بود")}
+}
+function connect(){
+ if(!tonConnectUI){initTonConnect()}
+ if(!tonConnectUI){toast("اتصال کیف‌پول آماده نیست؛ صفحه را دوباره باز کنید");return}
+ tonConnectUI.openModal().catch(function(e){console.error("TON Connect modal error",e);toast("باز کردن تون‌کیپر ناموفق بود")});
+}
+function solveCap(){if(window.DARIK_TG&&window.DARIK_TG.inTelegram&&!window.DARIK_TG.user){toast("حساب تلگرام شناسایی نشد؛ ربات را دوباره باز کنید");return}
+ if(parseInt($("capa").value,10)!==CAP.a+CAP.b){toast("پاسخ کپچا درست نیست");CAP.a=2+Math.floor(Math.random()*8);CAP.b=2+Math.floor(Math.random()*8);$("capa").value="";render();return}
+ S.ok=true;toast("کپچا تأیید شد؛ استخراج فعال شد");render();save()}
+var CD=3600*1000;
+function drawTasks(){var h="";TASKS.forEach(function(t,i){var left=(S.tasks[i]||0)+CD-Date.now(),w=left>0;
+ h+='<div class="card"><div class="ic">'+t[0]+'</div><div class="g"><b>'+t[1]+'</b>'+(t[2]?'<small>'+t[2]+'</small>':'')+'<span class="rw">+'+nf.format(t[3])+' DRK</span></div><button class="btn'+(w?' off':'')+'" '+(w?'disabled':'')+' onclick="doTask('+i+')">'+(w?fmtT(left):t[4])+'</button></div>'});
+ $("tasklist").innerHTML=h}
+function doTask(i){S.bal+=TASKS[i][3];S.tasks[i]=Date.now();beep();toast("پاداش به کیف Pool اضافه شد");drawTasks();render();save()}
+function drawChart(){var now=Date.now(),p=S.pts.slice();if(p.length<2)p=[[now-864e5,S.earned],[now,S.earned]];
+ var b=p[0][1],mx=0,i;for(i=0;i<p.length;i++)mx=Math.max(mx,p[i][1]-b);if(mx<=0)mx=1e-6;
+ var pts=p.map(function(q){return (((q[0]-(now-864e5))/864e5)*280+10).toFixed(1)+","+(130-((q[1]-b)/mx)*110).toFixed(1)}).join(" ");
+ var g="";for(i=0;i<5;i++){g+='<line x1="10" x2="290" y1="'+(20+i*27.5)+'" y2="'+(20+i*27.5)+'" stroke="#0f4f4a" stroke-width="1"/>'}
+ $("chart").innerHTML='<svg viewBox="0 0 300 150" style="width:100%;display:block">'+g+'<polyline points="10,130 '+pts+' 290,130" fill="rgba(47,230,209,.12)" stroke="none"/><polyline points="'+pts+'" fill="none" stroke="#2fe6d1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="10" y="146" fill="#7ba9a4" font-size="9">۲۴ ساعت پیش</text><text x="290" y="146" fill="#7ba9a4" font-size="9" text-anchor="end">اکنون</text></svg>';
+ $("p_24").textContent="+"+nf.format(S.pts.length?S.earned-S.pts[0][1]:0)+" DRK"}
+function drawMiners(){
+ $("p_l").textContent=fp(S.lvl);$("p_pk").textContent=fp(S.peak);$("p_fp").textContent=S.peak>S.lvl?"▼ "+fp(S.peak-S.lvl)+" تا اوج":"● در اوج";drawChart();
+ var h='<div class="mg">';
+ for(var l=1;l<=CFG.maxLvl;l++){var cur=l===S.lvl,own=l<S.lvl,nxt=l===S.lvl+1,b;
+  if(cur)b='<div class="mb act">فعال</div>';
+  else if(own)b='<div class="mb own">باز شده</div>';
+  else if(nxt)b='<div class="mb need">🔒 نیاز: '+nf.format(need(l))+' DRK</div><div class="jt">فقط <b>'+nf.format(Math.max(0,need(l)-assets()))+' DRK</b> تا ارتقا</div>';
+  else b='<div class="mb lk">🔒</div>';
+  h+='<div class="mc'+(cur?' cur':nxt?' nx':'')+'"><div class="lt">سطح '+nf.format(l)+'</div><svg class="mi"><use href="#miner"/></svg><div class="pr">'+(l===1?'رایگان':nf.format(need(l))+' DRK')+'</div><div class="sp"><span>سرعت</span><b>'+nf2.format(th(l))+' TH/s</b></div>'+b+'</div>'}
+ $("minerlist").innerHTML=h+'</div>';var cc=document.querySelector(".mc.cur");if(cc)cc.scrollIntoView({block:"center"})}
+function drawFriends(){$("refs").textContent=fp(S.inv)+" تکمیل‌شده • "+fp(S.inv)+" کل";$("rr").textContent=fp(S.refReady)+" آماده • +"+fp(CFG.refBonus)+" DRK برای هر دعوت";$("rrb").className="btn"+(S.refReady?"":" off");$("rrb").disabled=!S.refReady}
+function claimRef(){if(!S.refReady)return;var a=S.refReady*CFG.refBonus;S.bal+=a;S.refReady=0;toast("+"+nf.format(a)+" DRK پاداش دعوت");drawFriends();render();save()}
+function simInv(){S.inv++;S.refReady++;toast("دعوت آزمایشی ثبت شد");drawFriends();save()}
+function copyInv(){try{navigator.clipboard.writeText($("inv").textContent)}catch(e){}toast("لینک دعوت کپی شد")}
+function uid(){try{var u=window.DARIK_TG&&window.DARIK_TG.user;if(u)return String(u.id)}catch(e){}return "نسخه نمایشی"}
+function tsnd(){S.snd=!S.snd;drawProfile();save();beep()}
+function drawProfile(){$("uid").textContent=uid();$("snd").textContent=S.snd?"روشن — برای خاموش‌کردن لمس کنید":"بی‌صدا — برای روشن‌کردن لمس کنید";$("sic").textContent=S.snd?"🔊":"🔇"}
+function openW(){$("wav").textContent=nf.format(S.bal);$("wmin").textContent=nf.format(CFG.minW);$("wfee").textContent=nf.format(CFG.fee);$("wm").classList.add("on")}
+function closeM(){$("wm").classList.remove("on");$("hm").classList.remove("on")}
+function doW(){var a=parseFloat($("wamt").value);
+ if(!S.wallet){toast("اول کیف‌پول را وصل کنید");return}
+ if(!(a>0)){toast("مقدار را وارد کنید");return}
+ if(a<CFG.minW){toast("حداقل برداشت "+nf.format(CFG.minW)+" DRK است");return}
+ if(a>S.bal){toast("موجودی Pool کافی نیست");return}
+ S.bal-=a;S.hist.push({a:a,d:new Date().toISOString().replace("T"," ").slice(0,19),w:S.wallet});closeM();toast("درخواست برداشت ثبت شد");render();save()}
+function openH(){var h="";S.hist.slice().reverse().forEach(function(x){h+='<div class="h"><div class="t"><span>'+x.a.toFixed(4)+' DRK</span><span class="chip" style="font-size:12px">PENDING</span></div>Requested: '+x.a.toFixed(4)+' DRK<br>Fee: '+CFG.fee+' GRAM<br>Receive: '+x.a.toFixed(4)+' DRK<br>Date: '+x.d+'<br>Wallet: '+x.w+'<br>TX: —</div>'});
+ $("hist").innerHTML=h||'<div class="note">هنوز برداشتی ثبت نشده</div>';$("hm").classList.add("on")}
+setInterval(function(){
+ var now=Date.now();
+ if(S.mining){
+  var end=Math.min(now,Number(S.until)||now);
+  var g=earn(end);
+  if(g>0){S.pend+=g;S.earned+=g;S.today+=g}
+  S.last=end;
+  if(now>=S.until){
+   S.mining=false;
+   S.last=now;
+   toast("جلسه ۲ ساعته تمام شد؛ دوباره روشن کنید");
+   save();
+  }
+ }else{S.last=now}
+ if(!S.pts.length||now-S.pts[S.pts.length-1][0]>=60000){
+  S.pts.push([now,S.earned]);
+  while(S.pts.length>1&&S.pts[0][0]<now-864e5)S.pts.shift();
+ }
+ render();
+},1000);
+setInterval(save,5000);document.addEventListener("visibilitychange",save);
+initTonConnect();
+render();
+</script>
 </body></html>
